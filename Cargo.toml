@@ -1,6 +1,6 @@
 [package]
 name = "cut"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 
 description = "Utilities."
@@ -10,3 +10,17 @@ license = "GPL-3.0-only"
 repository = "https://github.com/ZenPZero/cut"
 
 include = ["src/", "README.md", "CHANGELOG.md", "LICENSE"]
+
+[features]
+default = ["alloc", "all", "unstable"]
+
+alloc = []
+
+all = ["cli", "macros"]
+
+cli = []
+macros = []
+
+unstable = ["unstable-cli-parse-args"]
+
+unstable-cli-parse-args = ["cli", "alloc"]

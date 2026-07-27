@@ -12,7 +12,7 @@ Utilities.
 ## Installation
 
 ```shell
-cargo add cut@=0.1.0
+cargo add cut@=0.2.0
 ```
 
 or
@@ -21,12 +21,12 @@ or
 
 ```toml
 [dependencies]
-cut = "=0.1.0"
+cut = "=0.2.0"
 ```
 
 or
 
 ```toml
 [dependencies.cut]
-version = "=0.1.0"
+version = "=0.2.0"
 ```

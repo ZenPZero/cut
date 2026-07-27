@@ -1,54 +1,15 @@
-#![warn(missing_docs)]
-#![warn(clippy::pedantic)]
 #![no_std]
+#![warn(missing_docs)]
 
 //! Because copy pasting the same thing into every new project is annoying
 
-/// [`tokio::select!`](https://docs.rs/tokio/latest/tokio/macro.select.html) but formattable by
-/// `rustfmt`
-///
-/// ```text
-/// (
-///   biased,
-/// )?
-/// (
-///   <async expression>,
-///   ({ <precondition> },)?
-///   |<pattern>| <handler>
-/// ),*
-/// ```
-#[macro_export]
-macro_rules! select {
-  (
-    $(
-      $fut:expr,
-      $({ $if:expr },)?
-      |$binding:pat_param| $handler:expr
-    ),*
-    $(,)?
-  ) => {
-    ::tokio::select! {
-      $(
-        $binding = $fut $(, if $if)? => { $handler }
-      ),*
-    }
-  };
+#[cfg(feature = "alloc")]
+extern crate alloc;
+#[cfg(feature = "alloc")]
+use alloc::{collections::BTreeMap, string::String, vec::Vec};
 
-  (
-    biased,
-    $(
-      $fut:expr,
-      $({ $if:expr },)?
-      |$binding:pat_param| $handler:expr
-    ),*
-    $(,)?
-  ) => {
-    ::tokio::select! {
-      biased;
+#[cfg(feature = "cli")]
+pub mod cli;
 
-      $(
-        $binding = $fut $(, if $if)? => { $handler }
-      ),*
-    }
-  };
-}
+#[cfg(feature = "macros")]
+mod macros;
