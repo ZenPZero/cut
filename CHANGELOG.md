@@ -1,3 +1,8 @@
+# 0.2.1 (Jul 27 2026)
+
+- Disabled accidently enabled-by-default `unstable` flag
+- Ensured that docs.rs builds with all features
+
 # 0.2.0 (Jul 27 2026)
 
 - Introduced a module system

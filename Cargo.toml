@@ -1,6 +1,6 @@
 [package]
 name = "cut"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2024"
 
 description = "Utilities."
@@ -11,8 +11,11 @@ repository = "https://github.com/ZenPZero/cut"
 
 include = ["src/", "README.md", "CHANGELOG.md", "LICENSE"]
 
+[package.metadata.docs.rs]
+all-features = true
+
 [features]
-default = ["alloc", "all", "unstable"]
+default = ["alloc", "all"]
 
 alloc = []
 
