@@ -1,3 +1,7 @@
+# ⚠️ [MOVED TO CODEBERG] https://codeberg.org/ZenPZero/cut
+
+---
+
 # cut <!-- omit from toc -->
 
 Utilities.
